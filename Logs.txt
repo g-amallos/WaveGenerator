@@ -1,0 +1,58 @@
+All Instruments currently loaded:
+- #1 [Sine wave]:  {w=2, e=0, min=0.1, max=360}
+- #2 [Square wave]:  {w=3, e=0, min=0.1, max=360}
+- #3 [Triangle wave]:  {w=4, e=0, min=0.1, max=360}
+- #4 [Sawtooth wave]:  {w=5, e=0, min=0.1, max=360}
+- #5 [Acoustic Grand Piano]:  {w=11, e=6, min=0.35, max=60}
+- #6 [Harpsichord]:  {w=12, e=6, min=0.2, max=40}
+- #7 [Electric Piano 1]:  {w=9, e=4, min=0.2, max=360}
+- #8 [Electric Piano 2]:  {w=10, e=4, min=0.2, max=360}
+- #9 [Church Organ]:  {w=13, e=1, min=0.3, max=360}
+- #10 [Rock Organ]:  {w=14, e=1, min=0.3, max=360}
+- #11 [Acoustic Guitar (Steel)]:  {w=17, e=6, min=0.18, max=60}
+- #12 [Acoustic Guitar (Nylon)]:  {w=19, e=5, min=0.18, max=20}
+- #13 [Electric Guitar (Clean)]:  {w=20, e=6, min=0.18, max=60}
+- #14 [Electric Guitar (Psychedelic)]:  {w=21, e=7, min=0.1, max=360}
+- #15 [Electric Guitar (Common)]:  {w=23, e=9, min=0.1, max=60}
+- #16 [Overdriven Guitar]:  {w=22, e=9, min=0.1, max=360}
+- #17 [Acoustic Bass 1]:  {w=55, e=5, min=0.12, max=40}
+- #18 [Acoustic Bass 2]:  {w=56, e=2, min=0.12, max=40}
+- #19 [Slap Bass]:  {w=57, e=2, min=0.12, max=20}
+- #20 [Violin]:  {w=25, e=1, min=0.18, max=360}
+- #21 [Viola]:  {w=29, e=1, min=0.2, max=360}
+- #22 [Cello 1]:  {w=27, e=1, min=0.22, max=360}
+- #23 [Cello 2]:  {w=28, e=1, min=0.22, max=360}
+- #24 [Contrabass]:  {w=28, e=1, min=0.3, max=360}
+- #25 [Strings 1]:  {w=30, e=1, min=0.2, max=360}
+- #26 [Strings 2]:  {w=31, e=1, min=0.2, max=360}
+- #27 [Pizzicato Strings]:  {w=25, e=2, min=0.25, max=20}
+- #28 [Trumpet 1]:  {w=37, e=1, min=0.2, max=80}
+- #29 [Trumpet 2]:  {w=38, e=1, min=0.15, max=200}
+- #30 [Trombone]:  {w=33, e=1, min=0.2, max=120}
+- #31 [Trombone Hard]:  {w=34, e=1, min=0.2, max=120}
+- #32 [French Horn]:  {w=36, e=1, min=0.22, max=120}
+- #33 [Brass]:  {w=32, e=1, min=0.2, max=120}
+- #34 [Melodica]:  {w=40, e=1, min=0.22, max=60}
+- #35 [Accordion]:  {w=39, e=1, min=0.23, max=60}
+- #36 [Bells]:  {w=41, e=5, min=0.32, max=60}
+- #37 [Bells 2]:  {w=42, e=5, min=0.2, max=60}
+- #38 [Music Box]:  {w=44, e=5, min=0.2, max=5}
+- #39 [Glockenspiel]:  {w=43, e=5, min=0.3, max=60}
+- #40 [Vibraphone]:  {w=45, e=5, min=0.28, max=60}
+- #41 [Xylophone]:  {w=46, e=5, min=0.1, max=3}
+- #42 [Synth 1]:  {w=47, e=9, min=0.08, max=360}
+- #43 [Flute]:  {w=49, e=1, min=0.23, max=120}
+- #44 [Flute 2]:  {w=50, e=1, min=0.23, max=120}
+- #45 [Voice 1]:  {w=51, e=1, min=0.25, max=120}
+- #46 [Voice 2]:  {w=52, e=1, min=0.25, max=120}
+- #47 [Voice 3 (Aah)]:  {w=53, e=1, min=0.12, max=200}
+- #48 [Voice 4 (Ooh)]:  {w=54, e=1, min=0.12, max=200}
+- #254 [Test Instrument]:  {w=7, e=2, min=0.12, max=30}
+
+
+All Drums currently loaded (#255):
+- #1 [Drum Kick]:  {w=1, e=0, min=0.1, max=0.6}
+- #2 [Drum Snare]:  {w=2, e=0, min=0.1, max=0.5}
+- #3 [Drum Hi-Hat]:  {w=3, e=0, min=0.08, max=0.5}
+- #4 [Drum Cymbal]:  {w=4, e=0, min=0.3, max=3}
+- #5 [Drum Test]:  {w=5, e=0, min=0.3, max=3}
