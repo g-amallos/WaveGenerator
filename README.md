@@ -11,12 +11,28 @@ $ make
 ```
 
 ## Usage
-The first argument specifies the mode in which the program runs. Currently, there are two modes: `logs` and `generate`. More modes may be added in the future.
+The first argument specifies the mode in which the program runs. Currently, there are 3 modes: `logs`, `info` and `generate`. More modes may be added in the future.
 
 ### Example: `logs` mode
 This command generates a `Logs.txt` file containing information about the loaded instrument sounds.
 ```bash
 $ ./wavgen logs
+```
+
+### Example: `info` mode
+This command prints information about the `.mwv` input file.
+```bash
+$ ./wavgen info INPUT.mwv
+
+# ------------------------------------------------  Audio Generation Summary  ------------------------------------------------ #
+|   Sample rate:                                    44100 Hz    |    Total samples:                                 14459331   |
+|   Tempo:                                         30000 BPM    |    Beat duration:                                0.002 sec   |
+|   Rendering notes:                                    5459    |    Total notes:                                       5925   |
+|   Total pitch bends:                                   670    |    Total duration:                             327.876 sec   |
+# ----------------------------------------------------  Other Statistics  ---------------------------------------------------- #
+|   Duration:                                           5:27    |    Estimated size:                                 28.9 MB   |
+# -----------------------------------------------------  End Of Summary  ----------------------------------------------------- #
+
 ```
 
 ### Example: `generate` mode
@@ -53,3 +69,10 @@ Generating audio...
 
 Generation is complete
 ```
+
+## Future Goals
+Planned features, depending on implementation difficulty:
+- Improved instrument samples, possibly with more detailed control.
+- Additional drum instruments with more accurate sound modeling.
+- Native MIDI support.
+- In the distant future, a full GUI with a sequencer for editing `.mwv` files.

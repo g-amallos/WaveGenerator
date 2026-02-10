@@ -77,6 +77,5 @@ void logMWVdata(int sampleRate, mwvObject* mwv, mwvParseAnalytics mwvAnalytics) 
     printf("|   Sample rate: %40u Hz    |    Total samples: %40lu   |\n|   Tempo: %45u BPM    |    Beat duration: %36.3f sec   |\n|   Rendering notes: %39u    |    Total notes: %42u   |\n|   Total pitch bends: %37u    |    Total duration: %35.3f sec   |\n", sampleRate, totalSamples, tempo, beatDuration, renderedNotes, totalNotes, totalBends, totalDuration);
     printf("# ----------------------------------------------------  Other Statistics  ---------------------------------------------------- #\n");
     printf("|   Duration: %43u:%02u    |    Estimated size: %36.3g %cB   |\n", minutes, seconds, bytesSize, KMGTPbytes[byteMult]);
-    printf("# -----------------------------------------------------  End Of Summary  ----------------------------------------------------- #\n");
-    printf("\n\nGenerating audio...\n");
-}   //19+24=43, 
+    printf("# -----------------------------------------------------  End Of Summary  ----------------------------------------------------- #\n\n");
+}

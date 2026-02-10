@@ -213,7 +213,19 @@ void generate(FILE* fptr, int sampleRate, mwvObject* mwv, mwvParseAnalytics mwvA
     }
 }
 
+int printMWVinfo(FILE* fptrIn) {
+    mwvObject* mwv = parseMWVfromFile(fptrIn);
+    if (!mwv || !fptrIn) return 1;
+    if (!(mwv->array)) {
+        freeMWVObject(mwv);
+        return 1;
+    }
 
+    secondPassForDurationConstraints(mwv);
+    mwvParseAnalytics mwvAnltcs = findMaxVolume(mwv);
+    logMWVdata(44100, mwv, mwvAnltcs);
+    return 0;
+}
 
 int readMWVandGenerate(FILE* fptrIn, FILE* fptrOut, int showUI, int showProgressBar) {
     mwvObject* mwv = parseMWVfromFile(fptrIn);
@@ -227,8 +239,11 @@ int readMWVandGenerate(FILE* fptrIn, FILE* fptrOut, int showUI, int showProgress
 
     secondPassForDurationConstraints(mwv);
     mwvParseAnalytics mwvAnltcs = findMaxVolume(mwv);
-    if (showUI) logMWVdata(44100, mwv, mwvAnltcs);
-    if (showUI && showProgressBar) putchar('\n');
+    if (showUI) {
+        logMWVdata(sampleRate, mwv, mwvAnltcs);
+        printf("\nGenerating audio...\n");
+        if (showProgressBar) putchar('\n');
+    }
     
     generate(fptrOut, sampleRate, mwv, mwvAnltcs, showProgressBar);
     freeMWVObject(mwv);

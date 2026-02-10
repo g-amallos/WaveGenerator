@@ -14,7 +14,7 @@ all: $(TARGET)
 
 ## You can change everything below to make your target compile,
 ## link, clean or do anything else you'd like.
-wavgen: src/o/drums.o src/o/waveHandler.o src/o/main.o src/o/basicWaves.o src/o/envelopes.o src/o/mwvParser.o src/o/instruments.o src/o/init.o src/o/logs.o src/o/ui.o
+wavgen: src/o/drums.o src/o/waveHandler.o src/o/main.o src/o/basicWaves.o src/o/envelopes.o src/o/mwvParser.o src/o/instruments.o src/o/init.o src/o/logs.o src/o/ui.o src/o/modes.o
 	$(CC) $(LDFLAGS) $^ -o $@ -lm
 
 
@@ -50,10 +50,14 @@ src/o/waveHandler.o: src/waveHandler.c src/instruments.h src/envelopes.h src/mwv
 	mkdir -p src/o
 	$(CC) $(CFLAGS) -c $< -o $@
 
-src/o/main.o: src/main.c
+src/o/main.o: src/main.c src/modes.h
 	mkdir -p src/o
 	$(CC) $(CFLAGS) -c $< -o $@
 
 src/o/ui.o: src/ui.c src/ui.h
+	mkdir -p src/o
+	$(CC) $(CFLAGS) -c $< -o $@
+
+src/o/modes.o: src/modes.c src/modes.h
 	mkdir -p src/o
 	$(CC) $(CFLAGS) -c $< -o $@
