@@ -198,7 +198,7 @@ const InstrumentFont instruments[I_DRUMS+1] = {
         .envelope = E_DROP_DECAY,
         .easeInOut = 0,
         .min = 0.28,
-        .max = 60
+        .max = 5
     },
 
     [I_XYLOPHONE] = {
@@ -216,16 +216,16 @@ const InstrumentFont instruments[I_DRUMS+1] = {
         .envelope = E_DROP_DECAY,
         .easeInOut = 0,
         .min = 0.3,
-        .max = 60
+        .max = 5
     },
 
     [I_BELLS] = {
-        .name = "Bells",
+        .name = "Bells 1",
         .wave = W_BELLS,
         .envelope = E_DROP_DECAY,
         .easeInOut = 0,
         .min = 0.32,
-        .max = 60
+        .max = 5
     },
 
     [I_BELLS_2] = {
@@ -234,7 +234,7 @@ const InstrumentFont instruments[I_DRUMS+1] = {
         .envelope = E_DROP_DECAY,
         .easeInOut = 0,
         .min = 0.2,
-        .max = 60
+        .max = 5
     },
 
     [I_MUSIC_BOX] = {
@@ -243,7 +243,7 @@ const InstrumentFont instruments[I_DRUMS+1] = {
         .envelope = E_DROP_DECAY,
         .easeInOut = 0,
         .min = 0.2,
-        .max = 5
+        .max = 2.5
     },
 
     [I_VIOLIN_1] = {
@@ -454,7 +454,7 @@ const InstrumentFont instruments[I_DRUMS+1] = {
     },
 
     [I_FLUTE_1] = {
-        .name = "Flute",
+        .name = "Flute 1",
         .wave = W_FLUTE_1,
         .envelope = E_HOLD_TRIGONOMETRIC,
         .easeInOut = 0x12,

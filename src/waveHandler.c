@@ -224,6 +224,8 @@ int printMWVinfo(FILE* fptrIn) {
     secondPassForDurationConstraints(mwv);
     mwvParseAnalytics mwvAnltcs = findMaxVolume(mwv);
     logMWVdata(44100, mwv, mwvAnltcs);
+
+    freeMWVObject(mwv);
     return 0;
 }
 

@@ -13,7 +13,7 @@ typedef struct {
 void freeMWVObject(mwvObject* mwvObj) {
     if (!mwvObj) return;
     for (uint32_t i=0; i<mwvObj->notes; i++) {
-        if (mwvObj->array[i].totalBends>0 && mwvObj->array[i].bends) free(mwvObj->array[i].bends);
+        if ((mwvObj->array)[i].totalBends>0 && (mwvObj->array)[i].bends) free((mwvObj->array)[i].bends);
     }
     if (mwvObj->array) free(mwvObj->array);
     free(mwvObj);

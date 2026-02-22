@@ -6,3 +6,13 @@ src/o/
 test.wav
 export.mwv
 wavgen
+run.sh
+
+tests/tts/phonemes/
+tests/tts/exports/
+tests/tts/formants
+tests/tts/test.wav
+tests/tts/src/archive/
+tests/tts/src/o/
+tests/tts/src/praat/
+tests/tts/src/utils/

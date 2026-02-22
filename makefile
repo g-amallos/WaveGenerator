@@ -61,3 +61,9 @@ src/o/ui.o: src/ui.c src/ui.h
 src/o/modes.o: src/modes.c src/modes.h
 	mkdir -p src/o
 	$(CC) $(CFLAGS) -c $< -o $@
+
+
+
+clean:
+	rm -f o/*.o
+	rm -f wavgen

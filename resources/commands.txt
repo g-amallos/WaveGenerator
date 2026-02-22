@@ -1,0 +1,7 @@
+make
+./wavgen info export.mwv
+./wavgen info export.mwv test.wav -ui -pb
+
+make -f memoryMakefile
+valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./wavgen info export.mwv
+valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./wavgen info export.mwv test.wav -ui -pb
