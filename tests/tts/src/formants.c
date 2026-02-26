@@ -194,8 +194,137 @@ Phoneme Phonemes[PS_Q+1] = {
 };
 
 
+
+PhonemeTypeSignature PhonemeTypeSignatures[PT_NONE+1] = {
+    [PT_VOWEL] = {
+        .type = PT_VOWEL,
+        .durations = {
+            [PT_VOWEL] = 0.2,
+            [PT_APPROXIMANT] = 0.25,
+            [PT_NASAL] = 0.23,
+            [PT_FRICATIVE] = 0.22,
+            [PT_PLOSIVE] = 0.3,
+            [PT_NONE] = 0.2
+        },
+        .interpolations = {
+            [PT_VOWEL] = 0.3,
+            [PT_APPROXIMANT] = 0.15,
+            [PT_NASAL] = 0.08,
+            [PT_FRICATIVE] = 0.1,
+            [PT_PLOSIVE] = 0.1,
+            [PT_NONE] = 0.16
+        }
+    },
+
+    [PT_APPROXIMANT] = {
+        .type = PT_APPROXIMANT,
+        .durations = {
+            [PT_VOWEL] = 0.2,
+            [PT_APPROXIMANT] = 0.2,
+            [PT_NASAL] = 0.18,
+            [PT_FRICATIVE] = 0.2,
+            [PT_PLOSIVE] = 0.18,
+            [PT_NONE] = 0.23
+        },
+        .interpolations = {
+            [PT_VOWEL] = 0.25,
+            [PT_APPROXIMANT] = 0.25,
+            [PT_NASAL] = 0.2,
+            [PT_FRICATIVE] = 0.1,
+            [PT_PLOSIVE] = 0.1,
+            [PT_NONE] = 0.16
+        }
+    },
+
+    [PT_NASAL] = {
+        .type = PT_NASAL,
+        .durations = {
+            [PT_VOWEL] = 0.12,
+            [PT_APPROXIMANT] = 0.18,
+            [PT_NASAL] = 0.18,
+            [PT_FRICATIVE] = 0.2,
+            [PT_PLOSIVE] = 0.15,
+            [PT_NONE] = 0.2
+        },
+        .interpolations = {
+            [PT_VOWEL] = 0.3,
+            [PT_APPROXIMANT] = 0.25,
+            [PT_NASAL] = 0.23,
+            [PT_FRICATIVE] = 0.12,
+            [PT_PLOSIVE] = 0.1,
+            [PT_NONE] = 0.16
+        }
+    },
+
+    [PT_FRICATIVE] = {
+        .type = PT_FRICATIVE,
+        .durations = {
+            [PT_VOWEL] = 0.22,
+            [PT_APPROXIMANT] = 0.2,
+            [PT_NASAL] = 0.2,
+            [PT_FRICATIVE] = 0.12,
+            [PT_PLOSIVE] = 0.16,
+            [PT_NONE] = 0.2
+        },
+        .interpolations = {
+            [PT_VOWEL] = 0.2,
+            [PT_APPROXIMANT] = 0.2,
+            [PT_NASAL] = 0.15,
+            [PT_FRICATIVE] = 0.2,
+            [PT_PLOSIVE] = 0.2,
+            [PT_NONE] = 0.16
+        }
+    },
+
+    [PT_PLOSIVE] = {
+        .type = PT_PLOSIVE,
+        .durations = {
+            [PT_VOWEL] = 0.15,
+            [PT_APPROXIMANT] = 0.15,
+            [PT_NASAL] = 0.18,
+            [PT_FRICATIVE] = 0.12,
+            [PT_PLOSIVE] = 0.15,
+            [PT_NONE] = 0.17
+        },
+        .interpolations = {
+            [PT_VOWEL] = 0.5,
+            [PT_APPROXIMANT] = 0.4,
+            [PT_NASAL] = 0.2,
+            [PT_FRICATIVE] = 0.2,
+            [PT_PLOSIVE] = 0.2,
+            [PT_NONE] = 0.2
+        }
+    },
+
+    [PT_NONE] = {
+        .type = PT_NONE,
+        .durations = {
+            [PT_VOWEL] = 0.22,
+            [PT_APPROXIMANT] = 0.2,
+            [PT_NASAL] = 0.2,
+            [PT_FRICATIVE] = 0.2,
+            [PT_PLOSIVE] = 0.2,
+            [PT_NONE] = 0.15
+        },
+        .interpolations = {
+            [PT_VOWEL] = 0,
+            [PT_APPROXIMANT] = 0,
+            [PT_NASAL] = 0,
+            [PT_FRICATIVE] = 0,
+            [PT_PLOSIVE] = 0,
+            [PT_NONE] = 0
+        }
+    }
+
+};
+
+
+double randVal() {
+    return ((double)rand() / RAND_MAX) * 2.0 - 1.0;
+}
+
 int isVowelLike(enum PhonemeTypes pht) {
-    return (pht==PT_VOWEL || pht==PT_SEMIVOWEL || pht==PT_NASAL || pht==PT_APPROXIMANT);
+    return (pht==PT_VOWEL || pht==PT_NASAL || pht==PT_APPROXIMANT);
 }
 
 void copyPhonemeTo(LivePhoneme* lvph, enum PhonemeSymbol src) {
@@ -273,6 +402,7 @@ double getSampleForPhoneme(InterpolationPhoneme* iph, double f0, double dt, doub
 
     double inter = iph->interpolation;
     double perc = dt/phonemeDuration;
+
     enum PhonemeTypes type1=Phonemes[(iph->src1)].type, type2=Phonemes[(iph->src2)].type;
     double amps1[4], amps2[4], freqs1[4], freqs2[4], bands1[4], bands2[4];
     double amps[4], freqs[4], bands[4];
@@ -280,7 +410,6 @@ double getSampleForPhoneme(InterpolationPhoneme* iph, double f0, double dt, doub
     if (iph->src1 == PS_Q && iph->interpolation < 1) return 0;
 
     int isVowel1 = isVowelLike(type1), isVowel2 = isVowelLike(type2);
-    
     
     for (int i=0; i<4; i++) {
         if (isVowel1 || type1==PT_PLOSIVE) {
@@ -290,7 +419,7 @@ double getSampleForPhoneme(InterpolationPhoneme* iph, double f0, double dt, doub
         } else {
             amps1[i] = 0;
             freqs1[i] = 0;
-            bands1[i] = 0;
+            bands1[i] = 1;
         }
         if (isVowel2) {
             amps2[i] = Phonemes[(iph->src2)].amps[i];
@@ -329,36 +458,64 @@ double getSampleForPhoneme(InterpolationPhoneme* iph, double f0, double dt, doub
 
         //harmonic_amp *= (3.0/(3+res)); 
         //harmonic_amp *= ((3.0-2*nasCoeff)/(3-2*nasCoeff+pow(res, 1+nasCoeff)));
-        harmonic_amp *= ((3.0-2*nasCoeff)/(3-2*nasCoeff+res)); 
+        harmonic_amp *= ((3.0-2*nasCoeff)/(3-2*nasCoeff+res));
         finalSample += harmonic_amp*sin(calc*res);
     }
-    updatePhase(&(iph->phase), f0, inverseSampleRate);
-
+    
+    if (type1==PT_VOWEL && type2==PT_PLOSIVE) {
+        finalSample*=(1-inter);
+    }
 
 
     if ((iph->src1)==PS_R || (iph->src2)==PS_R) {
         double rinterp = lerp((iph->src1)==PS_R, (iph->src2)==PS_R, inter);
         finalSample *= (0.6+0.4*(1-rinterp)+rinterp*0.4*sin(M_TAU*28.0*dt));
     }
+
+    static double lastNoise = 0;
     
-    if (type1==PT_FRICATIVE || type2==PT_FRICATIVE) {   // DOESN'T WORK (/s/h/)
+
+    if (iph->src1 == PS_T) {    // Test that doesn't work
+        double noise = randVal();
+        static double lastN = 0;
+        double highPassNoise = noise - lastN;
+        lastN = noise;
+        finalSample += highPassNoise * 0.4 * exp2(-20*dt)*(1-perc);
+    }
+
+    if (iph->src1 == PS_D) {    // Maybe???
+        finalSample += 0.2 * sin(iph->phase); 
+    }
+    
+    if (type1 == PT_FRICATIVE || type2 == PT_FRICATIVE) {   // DOESN'T WORK (/s/h/)
         double amp1=lerp((type1==PT_FRICATIVE), (type2==PT_FRICATIVE), inter);
+        double breathNoise = randVal();
         finalSample*=(1-amp1);
         
-        double noiseSample = 0;
-        for (double freq_bin = 100; freq_bin < 8000; freq_bin += 50) {
-            double bin_amp = 0;
-            for (int i = 0; i < 4; i++) {
-                double dist = freq_bin - Phonemes[iph->src1].freqs[i];
-                double half_bw = Phonemes[iph->src1].bands[i] * 0.5;
-                double resonance = 1.0 / (1.0 + (dist * dist) / (half_bw * half_bw));
-                bin_amp += resonance * Phonemes[iph->src1].amps[i];
+        if (iph->src1 == PS_H) {
+            double noiseSample = 0;
+            for (double freq_bin = 100; freq_bin < 8000; freq_bin += 50) {
+                double bin_amp = 0;
+                for (int i = 0; i < 4; i++) {
+                    double dist = freq_bin - Phonemes[iph->src1].freqs[i];
+                    double half_bw = Phonemes[iph->src1].bands[i] * 0.5;
+                    double resonance = 1.0 / (1.0 + (dist * dist) / (half_bw * half_bw));
+                    bin_amp += resonance * Phonemes[iph->src1].amps[i];
+                }
+                noiseSample += bin_amp;
             }
-            double randomPhase = (double)rand() / RAND_MAX * M_TAU;
-            noiseSample += bin_amp * sin(randomPhase);
+            finalSample += noiseSample*0.003*amp1*breathNoise;
+
+        } else if (iph->src1 == PS_S) {
+            
+            double white = randVal();
+            double hpNoise = white - lastNoise; 
+            lastNoise = white;
+            finalSample += (dt>0.5?1:(1-exp(-23*dt)))*0.025*amp1*(hpNoise + 0.1*sin(dt*1039)+0.08*sin(dt*49222));
         }
-        finalSample += noiseSample*0.03*amp1;
     }
+
+    updatePhase(&(iph->phase), f0, inverseSampleRate);
 
     if (type1 == PT_PLOSIVE) {  // SOUNDS LIKE A DRUM  -  TRYING DIFFERENT APPROACHES (/g/d/k/t/)
         
@@ -378,6 +535,8 @@ double getSampleForPhoneme(InterpolationPhoneme* iph, double f0, double dt, doub
         finalSample = finalSample*(0.5+inter*0.5) + (1-inter)*lowNoise*0.2*burstEnv;
         */
 
+        /*
+        // better
         static double lastNoise = 0;
         double ampt = 1;//0.5*exp2(2*perc);
         double brsts = 0.1+0.9*pow(cos(M_TAU*200*dt), 12);
@@ -388,6 +547,7 @@ double getSampleForPhoneme(InterpolationPhoneme* iph, double f0, double dt, doub
         lastNoise = (0.9 * lastNoise) + (0.1 * noise);
         double burstEnv = exp2(-20.0*perc)*brsts*lastNoise;
         finalSample = ampt*finalSample + noiseAmp*lastNoise+0.1*burstEnv;
+        */
 
         /*
         double brsts = 0.1+0.9*pow(cos(M_TAU*200*dt), 12);
@@ -398,7 +558,24 @@ double getSampleForPhoneme(InterpolationPhoneme* iph, double f0, double dt, doub
         double burstEnv = exp2(-20.0*perc)*brsts*lastNoise*sin(M_TAU*1300*dt);
         finalSample = finalSample*(0.5+perc*0.5) + (1-perc)*burstEnv*0.3;
         */
+
+        double burstScale = 0;
+        double noiseContribution = 0;
+        if (perc < 0.3) {
+            return 0;
+        }
+        else if (perc < 0.45) {
+            double burstPerc = (perc - 0.3) / 0.15; 
+            burstScale = exp(-10.0 * burstPerc);
+            double noise = randVal();
+            noiseContribution = noise * burstScale * 0.2;
+            return noiseContribution;
+        }
+        double transitionPerc = (perc - 0.45) / 0.55;
+        finalSample *= transitionPerc;
     }
     
+    
+
     return finalSample;
 }

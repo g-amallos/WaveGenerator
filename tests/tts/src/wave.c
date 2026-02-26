@@ -1,8 +1,7 @@
-#include <stdlib.h>
-#include <stdio.h>
-#include <stdint.h>
+#include "wave.h"
 #include "formants.h"
-#include <math.h>
+#include "phonemes.h"
+
 
 
 void writeHeader(FILE* fptr, int sampleRate, int stereo, int bitsPerSample, int samples) {
@@ -50,46 +49,8 @@ int main() {
     FILE* fptr = fopen("test.wav", "w");
     if (!fptr) return 1;
 
-    double invSR = 1.0/44100, ret, t;
+    generateWAVforStr(fptr, "This string doesn't do anything for now", 1.0);    
     
-    //enum PhonemeSymbol interpolation[] = {PS_H, PS_E, PS_L, PS_O, PS_U, PS_Q};
-    //enum PhonemeSymbol interpolation[] = {PS_E, PS_Y, PS_O, PS_Q, PS_L, PS_E, PS_O, PS_Q};
-    //enum PhonemeSymbol interpolation[] = {PS_A, PS_Q, PS_E, PS_Q, PS_I, PS_Q, PS_O, PS_Q, PS_U, PS_Q};
-    //enum PhonemeSymbol interpolation[] = {PS_M, PS_A, PS_N, PS_Q, PS_N, PS_E, PS_I, PS_M, PS_Q, PS_L, PS_E, PS_I, PS_N, PS_Q};
-
-    // Trying to say "You are my only memory"
-    enum PhonemeSymbol interpolation[] = {PS_Y, PS_U, PS_Q, PS_A, PS_R, PS_Q, PS_M, PS_A, PS_I, PS_Q, PS_O, PS_N, PS_L, PS_I, PS_Q, PS_M, PS_E, PS_M, PS_O, PS_R, PS_I, PS_Q};
-
-    double vocDur = 0.2, easePerc=0.5, lrp, dt;
-    double duration = vocDur*sizeof(interpolation)/sizeof(enum PhonemeSymbol);
-    int samples = (int)(duration*44100);
-    int temp, idx1=-1, idx2, maxIdx = sizeof(interpolation)/sizeof(enum PhonemeSymbol)-1, firstPhonemeSample=0;
-    InterpolationPhoneme iph;
-    iph.phase = 0;
-
-    writeHeader(fptr, 44100, 0, 16, samples);
-
-    for (int i=0; i<samples; i++) {
-        t=i/44100.0;
-        temp = (int)(t/vocDur);
-        if (temp!=idx1) {
-            idx1=temp;
-            firstPhonemeSample=1;
-        } else firstPhonemeSample=0;
-        idx2 = idx1+(idx1<maxIdx);
-        dt=t-idx1*vocDur;
-        if (t/vocDur-idx1<1-easePerc) lrp=0;
-        else lrp = ((t/vocDur)-idx1-(1-easePerc))/easePerc;
-
-        iph.src1 = interpolation[idx1];
-        if (iph.src1 == PS_Q || (Phonemes[iph.src1].type==PT_PLOSIVE && firstPhonemeSample)) iph.phase=0;
-        iph.src2 = interpolation[idx2];
-        iph.interpolation = lrp;
-        // 440*exp2((48-69+3*sin(t*4))/12.0)
-        ret = INT16_MAX*getSampleForPhoneme(&iph, 440*exp2((48-69+3*sin(t*4.5))/12.0), dt, invSR, vocDur);    // Changing pitch as we talk, though doesn't sound too human
-        writeSampleValue(fptr, 16, ret);
-    }
-
     fclose(fptr);
     return 0;
 }

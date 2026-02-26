@@ -1,0 +1,28 @@
+CC = gcc
+CFLAGS = -static -Wall -Wextra -Werror -pedantic -O3
+LDFLAGS = $(CFLAGS)
+TARGET ?= midiParser
+
+all: $(TARGET)
+
+
+midiParser: src/o/parser.o src/o/main.o src/o/init.o
+	$(CC) $(LDFLAGS) $^ -o $@ -lm
+
+
+src/o/parser.o: src/parser.c src/parser.h
+	mkdir -p src/o
+	$(CC) $(CFLAGS) -c $< -o $@
+
+src/o/init.o: src/init.c src/parser.h
+	mkdir -p src/o
+	$(CC) $(CFLAGS) -c $< -o $@
+
+src/o/main.o: src/main.c src/parser.h
+	mkdir -p src/o
+	$(CC) $(CFLAGS) -c $< -o $@
+
+
+clean:
+	rm -f o/*.o
+	rm -f formants

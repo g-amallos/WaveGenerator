@@ -75,4 +75,5 @@ Planned features, depending on implementation difficulty:
 - Improved instrument samples, possibly with more detailed control.
 - Additional drum instruments with more accurate sound modeling.
 - Native MIDI support.
+- *Maybe* even lyrics support.
 - In the distant future, a full GUI with a sequencer for editing `.mwv` files.

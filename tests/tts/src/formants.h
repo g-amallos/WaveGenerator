@@ -40,7 +40,6 @@ enum PhonemeSymbol {
 
 enum PhonemeTypes {
     PT_VOWEL,
-    PT_SEMIVOWEL,
     PT_APPROXIMANT,
     PT_NASAL,
     PT_FRICATIVE,
@@ -59,6 +58,11 @@ typedef struct {
 } Phoneme;
 
 typedef struct {
+    int size;
+    enum PhonemeSymbol* pstr;
+} PhonemeString;
+
+typedef struct {
     enum PhonemeTypes type;
     float freqs[4];
     float bands[4];
@@ -75,8 +79,16 @@ typedef struct {
     double dt;
 } InterpolationPhoneme;
 
+typedef struct {
+    //enum PhonemeSymbol id;
+    enum PhonemeTypes type;
+    double durations[PT_NONE+1];            // Relative
+    double interpolations[PT_NONE+1];
+} PhonemeTypeSignature;
+
 
 extern Phoneme Phonemes[PS_Q+1];
+extern PhonemeTypeSignature PhonemeTypeSignatures[PT_NONE+1];
 
 void copyPhonemeTo(LivePhoneme* lvph, enum PhonemeSymbol src);
 void lerpPhonemeTo(LivePhoneme* lvph, enum PhonemeSymbol src1, enum PhonemeSymbol src2, double t);

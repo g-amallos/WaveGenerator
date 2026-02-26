@@ -16,3 +16,7 @@ tests/tts/src/archive/
 tests/tts/src/o/
 tests/tts/src/praat/
 tests/tts/src/utils/
+
+tests/midi/midis/
+tests/midi/src/o/
+tests/midi/midiParser

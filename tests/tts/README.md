@@ -17,9 +17,10 @@ $ make -f ttsMakeFile
 At the moment, the program has no configurable input. Simply run:
 ```bash
 $ ./formants
+Duration: 4.07, samples: 179487
 ```
 It generates a `test.wav` file that's supposed to sound like the phrase "You are my only memory" (Contains just the sounds it can produce relatively well).
 
-Sources:
+## Sources
 - [Bisqwit](https://www.youtube.com/@Bisqwit) on youtube had a very helpful [video](https://www.youtube.com/watch?v=Jcymn3RGkF4) on this subject.
 - [Formant - Wikipedia](https://en.wikipedia.org/wiki/Formant)
