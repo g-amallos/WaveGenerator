@@ -178,7 +178,7 @@ void generate(FILE* fptr, int sampleRate, mwvObject* mwv, mwvParseAnalytics mwvA
                 }
             }
             
-            bend = (bendVal-32768)/128.0;
+            bend = (bendVal-32768.0)/128.0;
 
             if (prevBend.bend || bend) {};
 

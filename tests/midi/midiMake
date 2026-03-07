@@ -6,7 +6,7 @@ TARGET ?= midiParser
 all: $(TARGET)
 
 
-midiParser: src/o/parser.o src/o/main.o src/o/init.o
+midiParser: src/o/parser.o src/o/main.o src/o/init.o src/o/handler.o src/o/conversion.o
 	$(CC) $(LDFLAGS) $^ -o $@ -lm
 
 
@@ -14,7 +14,7 @@ src/o/parser.o: src/parser.c src/parser.h
 	mkdir -p src/o
 	$(CC) $(CFLAGS) -c $< -o $@
 
-src/o/init.o: src/init.c src/parser.h
+src/o/init.o: src/init.c src/parser.h src/handler.h
 	mkdir -p src/o
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -22,7 +22,14 @@ src/o/main.o: src/main.c src/parser.h
 	mkdir -p src/o
 	$(CC) $(CFLAGS) -c $< -o $@
 
+src/o/handler.o: src/handler.c src/handler.h src/parser.h
+	mkdir -p src/o
+	$(CC) $(CFLAGS) -c $< -o $@
+
+src/o/conversion.o: src/conversion.c src/handler.h
+	mkdir -p src/o
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f o/*.o
-	rm -f formants
+	rm -f src/o/*.o
+	rm -f midiParser

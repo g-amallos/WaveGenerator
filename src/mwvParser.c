@@ -29,7 +29,7 @@ uint32_t _parseUI32(FILE* fptr, int* eofFound) {
             *eofFound = 1;
             return 0;
         }
-        p|= (c<< (8*i));
+        p|=(c<<(8*i));
     }
     return p;
 }
@@ -44,7 +44,7 @@ uint16_t _parseUI16(FILE* fptr, int* eofFound) {
             *eofFound = 1;
             return 0;
         }
-        p|= (c<< (8*i));
+        p|=(c<<(8*i));
     }
     return p;
 }
@@ -70,6 +70,7 @@ bendStruct* parseNbendStructs(FILE* fptr, int* eofFound, uint16_t n) {
     for (uint16_t i=0; i<n; i++) {
         arr[i].bend = _parseUI16(fptr, eofFound);
         arr[i].timestamp = _parseUI16(fptr, eofFound);
+        if (!(arr[i].bend)) fprintf(stderr, "WARNING: Found irregular bend value (0) at byte #%lx\n", ftell(fptr)-4);
     }
     return arr;
 }

@@ -25,10 +25,10 @@ int modeInfo(int argc, char** argv) {
 int modeGenerate(int argc, char** argv) {
     if (argc<4) return 1;
 
-    FILE* fptrIn = fopen(argv[2], "r");
+    FILE* fptrIn = fopen(argv[2], "rb");
     if (!fptrIn) return 1;
 
-    FILE* fptrOut = fopen(argv[3], "w");
+    FILE* fptrOut = fopen(argv[3], "wb");
     if (!fptrOut) {
         fclose(fptrIn);
         return 1;

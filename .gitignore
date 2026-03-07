@@ -20,3 +20,5 @@ tests/tts/src/utils/
 tests/midi/midis/
 tests/midi/src/o/
 tests/midi/midiParser
+tests/midi/err.txt
+tests/midi/huh.txt
