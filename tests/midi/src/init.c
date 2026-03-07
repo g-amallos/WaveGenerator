@@ -6,7 +6,7 @@ const MetaEvents metaEvents[META_ET_END] = {
     [META_ET_SEQUENCE_NUMBER] = {
         .type = 0x00,
         .event = "Sequence Number",
-        .implemented = 0
+        .implemented = 1
     },
 
     [META_ET_TEXT_EVENT] = {
@@ -18,7 +18,7 @@ const MetaEvents metaEvents[META_ET_END] = {
     [META_ET_COPYRIGHT_NOTICE] = {
         .type = 0x02,
         .event = "Copyright Notice",
-        .implemented = 0
+        .implemented = 1
     },
 
     [META_ET_SEQUENCE_OR_TRACK_NAME] = {
@@ -72,7 +72,7 @@ const MetaEvents metaEvents[META_ET_END] = {
     [META_ET_TEMPO_SETTING] = {
         .type = 0x51,
         .event = "Tempo Setting",
-        .implemented = 0            // MUST IMPLEMENT IT
+        .implemented = 1
     },
 
     [META_ET_SMPTE_OFFSET] = {
@@ -105,14 +105,14 @@ const MidiEvents midiEvents[MIDI_ET_END] = {
     [MIDI_ET_NOTE_OFF] = {
         .status = 0x8,
         .expectedBytes = 2,
-        .implemented = 0,
+        .implemented = 1,
         .event = "Note Off"
     },
 
     [MIDI_ET_NOTE_ON] = {
         .status = 0x9,
         .expectedBytes = 2,
-        .implemented = 0,
+        .implemented = 1,
         .event = "Note On"
     },
     
@@ -126,14 +126,14 @@ const MidiEvents midiEvents[MIDI_ET_END] = {
     [MIDI_ET_CONTROL_CHANGE] = {
         .status = 0xB,
         .expectedBytes = 2,
-        .implemented = 0,
+        .implemented = 1,
         .event = "Control Change"
     },
     
     [MIDI_ET_PROGRAM_CHANGE] = {
         .status = 0xC,
         .expectedBytes = 1,
-        .implemented = 0,
+        .implemented = 1,
         .event = "Program Change"
     },
     
@@ -147,7 +147,7 @@ const MidiEvents midiEvents[MIDI_ET_END] = {
     [MIDI_ET_PITCH_WHEEL_CHANGE] = {
         .status = 0xE,
         .expectedBytes = 2,
-        .implemented = 0,
+        .implemented = 1,
         .event = "Pitch Wheel Change"
     }
     

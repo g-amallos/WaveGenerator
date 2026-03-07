@@ -106,3 +106,43 @@ NoteConversion convertNote(uint8_t channel, uint8_t program, uint8_t note, uint8
     }
     return ret;
 }
+
+int updateInstrumentStats(InstrumentStats* stats, uint8_t channel, uint8_t program) {
+    if (!stats) return 1;
+
+    uint8_t idx=0;
+    if (channel==9) {
+        while (idx<129 && stats[idx].instrument!=128 && stats[idx].instrument!=255) idx++;
+        if (idx>=129) return 1;
+        stats[idx].instrument=128;
+        stats[idx].mwv=255;
+        stats[idx].notes++;
+    } else {
+        while (idx<129 && stats[idx].instrument!=program && stats[idx].instrument!=255) idx++;
+        if (idx>=129) return 1;
+        stats[idx].instrument=program;
+        int instrIdx = getInstrIdx(program);
+        if (instrIdx<0) return 1;
+        stats[idx].mwv=MidiInstrConv[instrIdx].mwvInstrument;
+        stats[idx].notes++;
+    }
+    return 0;
+}
+
+
+int printInstrumentStats(InstrumentStats* stats) {
+    if (!stats) return 1;
+
+    uint8_t idx=0;
+    printf("Used the following instruments:\n");
+    while (stats[idx].instrument!=255 && idx<129) {
+        if (stats[idx].instrument<128) {
+            const char* str1 = MidiInstrConv[stats[idx].instrument].midiName;
+            printf("- Notes: %-6u (%4.2f):   [%s]%-*s -->   [%u]\n", stats[idx].notes, MidiInstrConv[stats[idx].instrument].volume, str1, 30-(int)strlen(str1), "", stats[idx].mwv);
+        }
+        else if (stats[idx].instrument==128) printf("- Notes: %-6u  (N/A):   [Drums]%-*s -->   [255]\n", stats[idx].notes, 30-(int)strlen("Drums"), "");
+        idx++;
+    }
+
+    return 0;
+}

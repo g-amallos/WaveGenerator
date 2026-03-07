@@ -1,24 +1,14 @@
 CC = gcc
-
-## Compiler flags - do not change
 CFLAGS = -static -Wall -Wextra -Werror -pedantic -O3
-
-## Linking flags - do not change
 LDFLAGS = $(CFLAGS)
-
-## The name of the binary (executable) file - do not change
 TARGET ?= wavgen
-
-## Build the target by default
 all: $(TARGET)
 
-## You can change everything below to make your target compile,
-## link, clean or do anything else you'd like.
-wavgen: src/o/drums.o src/o/waveHandler.o src/o/main.o src/o/basicWaves.o src/o/envelopes.o src/o/mwvParser.o src/o/instruments.o src/o/init.o src/o/logs.o src/o/ui.o src/o/modes.o
+wavgen: src/o/drums.o src/o/waveHandler.o src/o/main.o src/o/basicWaves.o src/o/envelopes.o src/o/mwvParser.o src/o/instruments.o src/o/init.o src/o/logs.o src/o/ui.o src/o/modes.o src/o/midiConversion.o src/o/midiHandler.o src/o/midiParser.o
 	$(CC) $(LDFLAGS) $^ -o $@ -lm
 
 
-src/o/init.o: src/init.c src/instruments.h src/envelopes.h
+src/o/init.o: src/init.c src/instruments.h src/envelopes.h src/midiHandler.h src/midiParser.h
 	mkdir -p src/o
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -38,7 +28,7 @@ src/o/drums.o: src/drums.c src/instruments.h
 	mkdir -p src/o
 	$(CC) $(CFLAGS) -c $< -o $@
 
-src/o/mwvParser.o: src/mwvParser.c src/instruments.h
+src/o/mwvParser.o: src/mwvParser.c src/mwvParser.h src/instruments.h
 	mkdir -p src/o
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -62,6 +52,17 @@ src/o/modes.o: src/modes.c src/modes.h
 	mkdir -p src/o
 	$(CC) $(CFLAGS) -c $< -o $@
 
+src/o/midiConversion.o: src/midiConversion.c src/midiHandler.h src/midiParser.h src/instruments.h
+	mkdir -p src/o
+	$(CC) $(CFLAGS) -c $< -o $@
+
+src/o/midiHandler.o: src/midiHandler.c src/midiHandler.h src/midiParser.h src/mwvParser.h
+	mkdir -p src/o
+	$(CC) $(CFLAGS) -c $< -o $@
+
+src/o/midiParser.o: src/midiParser.c src/midiParser.h
+	mkdir -p src/o
+	$(CC) $(CFLAGS) -c $< -o $@
 
 
 clean:

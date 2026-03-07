@@ -23,7 +23,7 @@ typedef struct {    // Takes 12 bytes instead of 10 due to padding. So I can add
     bendStruct* bends;
 } noteObject;
 
-typedef struct {
+typedef struct mwvObject {
     uint32_t bitsPerSample;
     uint32_t tempo;
     uint32_t notes;

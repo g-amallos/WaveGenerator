@@ -229,9 +229,9 @@ int printMWVinfo(FILE* fptrIn) {
     return 0;
 }
 
-int readMWVandGenerate(FILE* fptrIn, FILE* fptrOut, int showUI, int showProgressBar) {
-    mwvObject* mwv = parseMWVfromFile(fptrIn);
-    if (!mwv || !fptrOut || !fptrIn) return 1;
+
+int readInMemoryMWVandGenerate(mwvObject* mwv, FILE* fptrOut, int showUI, int showProgressBar) {
+    if (!mwv || !fptrOut) return 1;
     if (!(mwv->array)) {
         freeMWVObject(mwv);
         return 1;
@@ -253,3 +253,9 @@ int readMWVandGenerate(FILE* fptrIn, FILE* fptrOut, int showUI, int showProgress
     if (showUI) printf("\nGeneration is complete\n");
     return 0;
 }
+
+int readMWVandGenerate(FILE* fptrIn, FILE* fptrOut, int showUI, int showProgressBar) {
+    mwvObject* mwv = parseMWVfromFile(fptrIn);
+    return readInMemoryMWVandGenerate(mwv, fptrOut, showUI, showProgressBar);
+}
+

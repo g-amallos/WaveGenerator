@@ -62,18 +62,15 @@ void logMWVdata(int sampleRate, mwvObject* mwv, mwvParseAnalytics mwvAnalytics) 
     for (uint32_t i=0; i<totalNotes; i++) {
         note = (mwv->array)[i];
         if (note.mode==I_DRUMS) {
-            if (note.note<D_END) {
-                if (drums[note.note].wave) renderedNotes++;
-                //else printf("Ignored note with mode=DRUMS, note=%u\n", note.note);
-            }
+            if (note.note<D_END) if (drums[note.note].wave) renderedNotes++;
         } else if (instruments[note.mode].wave) {
             renderedNotes++;
             totalBends+=note.totalBends;
-        } //else printf("Ignored note with mode=%u, note=%u\n", note.mode, note.note);
+        }
     }
 
     
-    printf("\n# ------------------------------------------------  Audio Generation Summary  ------------------------------------------------ #\n");
+    printf("# ------------------------------------------------  Audio Generation Summary  ------------------------------------------------ #\n");
     printf("|   Sample rate: %40u Hz    |    Total samples: %40lu   |\n|   Tempo: %45u BPM    |    Beat duration: %36.3f sec   |\n|   Rendering notes: %39u    |    Total notes: %42u   |\n|   Total pitch bends: %37u    |    Total duration: %35.3f sec   |\n", sampleRate, totalSamples, tempo, beatDuration, renderedNotes, totalNotes, totalBends, totalDuration);
     printf("# ----------------------------------------------------  Other Statistics  ---------------------------------------------------- #\n");
     printf("|   Duration: %43u:%02u    |    Estimated size: %36.3g %cB   |\n", minutes, seconds, bytesSize, KMGTPbytes[byteMult]);

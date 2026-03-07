@@ -293,7 +293,7 @@ int makeCompact(MidiMessage* msgarr, uint32_t msgs, MidiMessage* msgArrCompact) 
 
 
 
-int handleNoteOn(MidiMessage* msgArrCompact, uint32_t msgs, uint32_t i, MidiController* controller, noteObject* noteArr, uint32_t notes, uint32_t arrIdx, uint32_t quality) {
+int handleNoteOn(MidiMessage* msgArrCompact, uint32_t msgs, uint32_t i, MidiController* controller, noteObject* noteArr, uint32_t notes, uint32_t arrIdx, InstrumentStats* stats, uint32_t quality) {
     if (arrIdx>=notes || !msgArrCompact || !controller || !noteArr) return 1; 
     
     // Initializing the variables
@@ -387,6 +387,15 @@ int handleNoteOn(MidiMessage* msgArrCompact, uint32_t msgs, uint32_t i, MidiCont
             noteArr[arrIdx].totalBends = 0;
         }
     }
+    return updateInstrumentStats(stats, curChannel, (controller->channels)[curChannel].program);
+}
+
+int resetInstrumentStats(InstrumentStats* arr) {
+    for (int i=0; i<129; i++) {
+        arr[i].instrument = 255;
+        arr[i].mwv = 0;
+        arr[i].notes = 0;
+    }
     return 0;
 }
 
@@ -442,6 +451,8 @@ int convertToMWV(MidiData* md, const char* filename, uint32_t quality, double ra
 
     resetController(&controller, division);
     uint32_t arrIdx=0;
+    InstrumentStats stats[129];
+    resetInstrumentStats(stats);
 
     for (uint32_t i=0; i<msgs; i++) {
         switch (msgArrCompact[i].message) {
@@ -452,7 +463,7 @@ int convertToMWV(MidiData* md, const char* filename, uint32_t quality, double ra
                     break;
                 }
                 
-                handleNoteOn(msgArrCompact, msgs, i, &controller, noteArr, notes, arrIdx++, quality);
+                handleNoteOn(msgArrCompact, msgs, i, &controller, noteArr, notes, arrIdx++, stats, quality);
                 break;
             }
 
@@ -475,6 +486,8 @@ int convertToMWV(MidiData* md, const char* filename, uint32_t quality, double ra
     }
 
     free(msgArrCompact);
+
+    printInstrumentStats(stats);
 
     mwvObject* obj = malloc(sizeof(mwvObject));
     obj->bitsPerSample = 16;

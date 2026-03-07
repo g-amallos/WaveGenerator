@@ -8,7 +8,7 @@
 int main(int argc, char** argv) {
     if (argc<2) return 1;
 
-    ModeFuncElement modes[] = {{"logs", modeLogs}, {"info", modeInfo}, {"generate", modeGenerate}};
+    ModeFuncElement modes[] = {{"logs", modeLogs}, {"info", modeInfo}, {"generate", modeGenerate}, {"convert", modeConvert}, {"render", modeRender}};
     int size = (int)(sizeof(modes)/sizeof(ModeFuncElement));
 
     for (int i=0; i<size; i++) {

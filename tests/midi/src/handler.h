@@ -113,10 +113,18 @@ typedef struct {
     uint8_t volume;
 } NoteConversion;
 
+typedef struct {
+    uint8_t instrument;
+    uint8_t mwv;
+    uint16_t notes;
+} InstrumentStats;
+
 enum MidiMessagesConversion convertEventToMessage(TrackEvent ev);
 
 int convertToMWV(MidiData* md, const char* filename, uint32_t quality, double rate, LogsParams logsp);
 NoteConversion convertNote(uint8_t channel, uint8_t program, uint8_t note, uint8_t volume);
+int updateInstrumentStats(InstrumentStats* stats, uint8_t channel, uint8_t program);
+int printInstrumentStats(InstrumentStats* stats);
 
 extern MidiInstrumentConversion MidiInstrConv[128];
 extern MidiDrumConversion MidiDrumConv[47]; // Offset by 35
