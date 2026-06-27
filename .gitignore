@@ -6,7 +6,7 @@ src/o/
 test.wav
 export.mwv
 wavgen
-run.sh
+*.o
 
 tests/tts/phonemes/
 tests/tts/exports/
@@ -22,3 +22,6 @@ tests/midi/src/o/
 tests/midi/midiParser
 tests/midi/err.txt
 tests/midi/huh.txt
+
+tests/acoustic/src/o/
+tests/acoustic/acoustic

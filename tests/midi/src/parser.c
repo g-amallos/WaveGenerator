@@ -101,7 +101,10 @@ int parseMetaEvent(FILE* fptr, int* endTrack, uint32_t* bytes, TrackEvent* track
         if (logsp.errors) fprintf(stderr, "`parseMetaEvent()`: Error `TEMPO_SETTING` expects 3 bytes but got %u\n", me.length);
         return 1;
     }
-    if (logsp.logs) printf("Meta Event: [%s]", metaEvents[met].event);
+    if (logsp.logs || logsp.debug) {
+        const char* impl[] = {"Not implemented yet", "Implemented"};
+        printf("Meta Event: [%s] (%s)", metaEvents[met].event, impl[metaEvents[met].implemented]);
+    }
 
     
     if (trackEv) {
@@ -136,7 +139,7 @@ int parseMetaEvent(FILE* fptr, int* endTrack, uint32_t* bytes, TrackEvent* track
             }
         }
     }
-    if (logsp.logs) putchar('\n');
+    if (logsp.logs || logsp.debug) putchar('\n');
 
     if (met==META_ET_END_OF_TRACK) *endTrack = 1;
 
@@ -149,6 +152,7 @@ int parseMetaEvent(FILE* fptr, int* endTrack, uint32_t* bytes, TrackEvent* track
 
 
 int parseSysexEvent(FILE* fptr,  uint32_t* bytes, TrackEvent* trackEv, LogsParams logsp) {
+    /*
     int n=0, c;
     while (1) {
         n++;
@@ -158,7 +162,21 @@ int parseSysexEvent(FILE* fptr,  uint32_t* bytes, TrackEvent* trackEv, LogsParam
         }
         if (c==0xF7) break;
     }
-    (*bytes)+=n;
+    (*bytes)+=n;*/
+
+    uint32_t len=0;
+    if (parseVLV(fptr, &len, bytes)) {
+        if (logsp.errors) fprintf(stderr, "`parseSysexEvent()`: Error couldn't parse Variable Length Value - Sysex Event Length\n");
+        return 1;
+    }
+    for (uint32_t i=0; i<len; i++) {
+        if ((fgetc(fptr))==EOF) {
+            if (logsp.errors) fprintf(stderr, "`parseSysexEvent()`: Error found EOF before closing the Sysex Event\n");
+            return 1;
+        }
+    }
+    (*bytes)+=len;
+    if (trackEv && logsp.debug) printf("Found Sysex Event with data length of %u\n", len);
     
     if (trackEv) {
         trackEv->eventType = SYSEX_EVENT;
@@ -190,7 +208,7 @@ int parseMidiEventClean(FILE* fptr, uint32_t* bytes, uint8_t status, TrackEvent*
         }
     }
 
-    if (logsp.logs) {
+    if (logsp.logs || logsp.debug) {
         const char* impl[] = {"Not implemented yet", "Implemented"};
         printf("MIDI Event [%s] (%s): channel=%u, v1=%u", midiEvents[type].event, impl[midiEvents[type].implemented], channel, v1);
         if (midiEvents[type].expectedBytes>1) printf(", v2=%u", v2);
@@ -315,6 +333,7 @@ int parseEvent(FILE* fptr, int* endTrack, uint32_t* bytes, int* prevStatus, Trac
     (*bytes)++;
 
     if (trackEv) trackEv->vtime = vtime;
+    if (logsp.debug && trackEv) printf("dtime=%u: ", vtime);
 
     if (c==0xFF) {
         (*prevStatus)=-1;
@@ -382,7 +401,7 @@ int parseTrack(FILE* fptr, MidiData* mh, TrackChunk* track, LogsParams logsp) {
         return 1;
     }
 
-    if (logsp.logs) printf("Parsing Track (Bytes: %u)\n", track->length);
+    if (logsp.logs || logsp.debug) printf("Parsing Track (Bytes: %u)\n", track->length);
 
     uint32_t totalEvents=0;
     long trackStart = ftell(fptr);
@@ -403,7 +422,7 @@ int parseTrack(FILE* fptr, MidiData* mh, TrackChunk* track, LogsParams logsp) {
     }
 
     if (parseEvents(fptr, track, NULL, events, logsp)) return 1;
-    if (logsp.logs) printf("End of Track (events=%d)\n", totalEvents);
+    if (logsp.logs || logsp.debug) printf("End of Track (events=%d)\n", totalEvents);
 
     return 0;
 }

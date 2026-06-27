@@ -229,6 +229,10 @@ int mergeMidi(MidiData* md, MidiMessage* msgarr, uint32_t msgs, double rate, uin
                     (*unknownMsgNum)++;
                 }
             } else {
+                if (ev.event.midi.val1 == 99 || ev.event.midi.val1 == 98) {
+                    controller->channels[ch].rpn_msb = 127;
+                    controller->channels[ch].rpn_lsb = 127;
+                }
                 msgarr[i].message = MEC_IGNORE;
                 (*unknownMsgNum)++;
             }
@@ -299,7 +303,7 @@ int handleNoteOn(MidiMessage* msgArrCompact, uint32_t msgs, uint32_t i, MidiCont
     
     // Counting the bended notes
     //!(endIdx>=msgs || (msgArrCompact[endIdx].channel==curChannel && msgArrCompact[endIdx].val1==curNote && (msgArrCompact[endIdx].message==MEC_NOTE_OFF || (msgArrCompact[endIdx].message==MEC_NOTE_ON && msgArrCompact[endIdx].val2)))))
-    while (endIdx<msgs && (msgArrCompact[endIdx].channel!=curChannel || msgArrCompact[endIdx].val1!=curNote || (msgArrCompact[endIdx].message!=MEC_NOTE_OFF && (msgArrCompact[endIdx].message!=MEC_NOTE_ON || msgArrCompact[endIdx].val2)))) {
+    while (endIdx<msgs && (msgArrCompact[endIdx].channel!=curChannel || msgArrCompact[endIdx].val1!=curNote || (msgArrCompact[endIdx].message!=MEC_NOTE_OFF && msgArrCompact[endIdx].message!=MEC_NOTE_ON))) {
         if (msgArrCompact[endIdx].message==MEC_EVALUATED_PITCH && msgArrCompact[endIdx].channel==curChannel) {
             tempBend = ((uint16_t)msgArrCompact[endIdx].val1)|(((uint16_t)msgArrCompact[endIdx].val2)<<8);
             if (lastBendVal!=tempBend && (lastBendTimestamp!=(uint32_t)(msgArrCompact[endIdx].time*quality) || lastBendTimestamp==noteTimestamp)) {
